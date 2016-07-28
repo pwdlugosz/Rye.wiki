@@ -1,0 +1,31 @@
+#Overview
+Rye queries are split into two steps: (1) node invoke phase, where an algorithm is run over a data volume and (2) the consolidation phase where the results of phase one are combined. Phase one can be run over multiple threads where phase two is done in a single thread.
+
+Every query supports the WHERE clause which will filter the results prior to data processing.
+
+### Read / Select
+Read and Select are synonyms. This is akin to a SQL SELECT statement that reads on only one table and doesn't have a DISTINCT/GROUP BY expression. The twist is that it supports declarations of local variables that won't change as it traverses to the next row, it supports variable assignment and for/while loops in the query, and it allows inserting results into multiple tables. The read/select statement will create a memory structure called 'LOCAL' that the user can add scalars and matrixes to. The query processor will allocate five variables to 'LOCAL' and update them throughout the query run:
+* ROW_ID: the position of the current record ID being read
+* EXTENT_ID: The ID of the current extent being read
+* KEY_CHANGE: if the BY{} statement is used, this will be true if this is the next record will result in a key change.
+* IS_FIRST: true if the current record is the first one read, false otherwise (may get spurious results in a multi-thread run)
+* IS_LAST: true if the current record is the last one in the read, false otherwise (may get spurious results in a multi-thread run)
+
+### Aggregate
+This is akin to a SQL SELECT with a GROUP BY or without a GROUP BY but with aggregates. It supports common aggregates, such as SUM, COUNT, COUNT_NULL, COUNT_ALL (COUNT(*) in SQL), MIN, MAX, AVG, STDEV, VAR, COVAR, CORR, SLOPE, INTERCEPT and FREQ. To use FREQ, pass it a Boolean expression and it will return the ratio of records that match that criteria. FREQ, AVG, STDEV, VAR, COVAR, CORR, SLOPE and INTERCPT can all have an optional final parameter that acts as a weight variable. 
+
+Immediately after the aggregate expression, the user can add a WHERE expression to filter variables passed to the aggregate. This feature exists to give support for pivoting data.
+
+Example of an aggregate:
+* SUM(X == Y ? A : B) AS SUM_OF_AORB
+* AVG(X, W) WHERE A < B
+* FREQ(A == B) WHERE C == YEAR(NOW())
+
+### Join
+This is akin to a simple SQL SELECT (without aggregates). Join can only join two tables. The query processor will decide between either a nested loop join or a sort merge join; note that if the processor chooses a sort merge join, it will permanently sort either or both of the tables by the merge key.
+
+### Update
+This is akin to a SQL update, but it doesn't support having a join in the update statement.
+
+### Delete
+This is akin to a SQL delete, but it doesn't support having a join in the delete statement.
