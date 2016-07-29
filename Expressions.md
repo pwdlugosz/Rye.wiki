@@ -16,6 +16,7 @@
 * X -> type : casts the variable X to a new type.
 * CASE WHEN ... THEN ... WHEN ... THEN ... ELSE : traditional SQL style case statement; optimized better than nested ifs.
 * Standard function library (coming soon ...)
+Note about 'IF': the action 'IF', which is a control statement, uses the syntax 'IF'. The expression 'IF' uses the '?' and ':' operators. You cannot interchange them.
 
 #Matrix Operations
 * + : Adds two matrices.
