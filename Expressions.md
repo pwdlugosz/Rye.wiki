@@ -11,9 +11,9 @@
 * AND, OR, XOR : traditional Boolean operations.
 * !, -, + : unary operators, where '!' is the 'not' operator.
 * <expression> IS NULL : true if the expression is null, false otherwise.
-* <A> ?? <B> : returns A if A is not null, returns B otherwise.
-* <A> ? <B> : <C> : C/C++/C# style 'if', returns B if A is true and C otherwise.
-* <A> -> <type> : casts the variable A to a new type.
+* X ?? Y : returns A if A is not null, returns B otherwise.
+* X ? Y : Z : C/C++/C# style 'if', returns B if A is true and C otherwise.
+* X -> type : casts the variable A to a new type.
 * CASE WHEN ... THEN ... WHEN ... THEN ... ELSE : traditional SQL style case statement; optimized better than nested ifs.
 * Standard function library (coming soon ...)
 
