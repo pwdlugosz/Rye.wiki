@@ -10,7 +10,7 @@
 * == , != : equals and not equals
 * AND, OR, XOR : traditional Boolean operations.
 * !, -, + : unary operators, where '!' is the 'not' operator.
-* <expression> IS NULL : true if the expression is null, false otherwise.
+* X IS NULL : true if X is null, false otherwise.
 * X ?? Y : returns X if X is not null, returns Y otherwise.
 * X ? Y : Z : C/C++/C# style 'if', returns Y if Z is true and Y otherwise.
 * X -> type : casts the variable X to a new type.
@@ -28,6 +28,6 @@
 * ~ : Transposes a matrix (unary operation)
 * - : Negates each element in a matrix (unary operation)
 * For +, -, *, /, and /?, the user can operate on scalar x matrix or matrix x scalar, and the operation will be performed on each matrix element.
-* The function IDENTITY(type, <expression>) returns an identity matrix with diagonal equal to the expression.
+* The function IDENTITY(type, X) returns an identity matrix with diagonal equal to X.
 
 
