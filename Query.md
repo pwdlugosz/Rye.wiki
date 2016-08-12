@@ -3,6 +3,11 @@ Rye queries are split into two steps: (1) node invoke phase, where an algorithm 
 
 Every query supports the WHERE clause which will filter the results prior to data processing, and supports running on more than one thread.
 
+### Sort
+Rye sorts extents using the C#'s native intro-sort algorithm, which is a quick-sort / insertion-sort hybrid. When sorting tables, Rye sorts each extent then does an n x (n - 1) merge sort over each extent.
+
+In the near future, the goal is to implement a Tim-Sort...
+
 ### Read / Select
 Read and Select are synonyms. This is akin to a SQL SELECT statement that reads on only one table and doesn't have a DISTINCT/GROUP BY expression. The twist is that it supports declarations of local variables that won't change as it traverses to the next row, it supports variable assignment and for/while loops in the query, and it allows inserting results into multiple tables. The read/select statement will create a memory structure called 'LOCAL' that the user can add scalars and matrixes to. The query processor will allocate five variables to 'LOCAL' and update them throughout the query run:
 * ROW_ID: the position of the current record ID being read
@@ -23,7 +28,7 @@ Example of an aggregate:
 
 Aggregates can be implemented within Rye two different ways:
 * Hash Table: key (groupings) and values (working aggregates) are stored in hash tables. If a hash table becomes full, it is saved to disk and a new hash table is created. During the consolidation phase, all hash tables are merged (n ^ 2 - n operation). This algorithm is very quick if the cardinality is low (few distinct groupings), but very slow for many distinct groupings.
-* Ordered: the data is sorted by the grouping expression. When the keys change, the aggregate is saved to the final table and reset. This cannot be used if the grouping keys contain volatile expressions (GUID(), NOW(), TICKS()). This is much faster if the data is already sorted by the keys.
+* Ordered: the data is sorted by the grouping expression. When the keys change, the aggregate is saved to the final table and reset. This cannot be used if the grouping keys contain volatile expressions (GUID(), NOW(), TICKS()). This is much faster if the data is already sorted by the keys, but the actual cost of sorting can slow down the algorithm.
 
 Rye's query process can detect if the data set is sorted by the keys used to group the data (or if it's sorted by a superset) and will choose the 'Ordered' algorithm, otherwise it uses the 'Hash Table' method. The user can override one method by using the HINT statement, where 'SORT' forces the 'Ordered' algorithm and 'HASH' forces the 'Hash Table' algorithm.
 
