@@ -3,9 +3,10 @@ Welcome to the Rye wiki!
 Rye is a light weight data manipulation language. It's designed to crunch numbers quickly and perform many common queries, while supporting other complex analytical operations:
 * Basic Query Operations: select/read, aggregates (SQL group by), joins, updates and deletes.
 * Other data operations like sorting.
-* Matrix algebra including add, subtract, multiplication, transposition, and inversion (dot product and inversion available in C# only, for now...)
+* Matrix algebra including add, subtract, multiplication, transposition, and inversion (dot product and determinate available in C# only, for now...)
 * Lambda expressions and differential calculus.
 * Basic control flow operations like for loops, while loops, if statements, variable assignment and declarations.
+* Dynamic code execution.
 
 Rye allows users to write native C# functions and sub-routines/methods that fit cleanly into Rye's ecosystem and parser, in something called a _structure_. Currently, there are two structures built in Rye:
 * File: has basic file and IO support
