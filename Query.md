@@ -21,8 +21,16 @@ Example of an aggregate:
 * AVG(X, W) WHERE A < B
 * FREQ(A == B) WHERE C == YEAR(NOW())
 
+Aggregates can be implemented within Rye two different ways:
+* Hash Table: key (groupings) and values (working aggregates) are stored in hash tables. If a hash table becomes full, it is saved to disk and a new hash table is created. During the consolidation phase, all hash tables are merged (n ^ 2 - n operation). This algorithm is very quick if the cardinality is low (few distinct groupings), but very slow for many distinct groupings.
+* Ordered: the data is sorted by the grouping expression. When the keys change, the aggregate is saved to the final table and reset. This cannot be used if the grouping keys contain volatile expressions (GUID(), NOW(), TICKS()). This is much faster if the data is already sorted by the keys.
+
+Rye's query process can detect if the data set is sorted by the keys used to group the data (or if it's sorted by a superset) and will choose the 'Ordered' algorithm, otherwise it uses the 'Hash Table' method. The user can override one method by using the HINT statement, where 'SORT' forces the 'Ordered' algorithm and 'HASH' forces the 'Hash Table' algorithm.
+
 ### Join
 This is akin to a simple SQL SELECT (without aggregates). Join can only join two tables. The query processor will decide between either a nested loop join or a sort merge join; note that if the processor chooses a sort merge join, it will permanently sort either or both of the tables by the merge key. The user has to specify the equality predicate separate from the other predicate of the join statement.
+
+Currently, the query engine defaults to the sort merge algorithm, but better optimization is coming...
 
 ### Update
 This is akin to a SQL update, but it doesn't support having a join in the update statement.
