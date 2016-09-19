@@ -17,10 +17,10 @@ A cell matrix is a multidimensional array of like typed cells. Rye has built in 
 A collection of cells with possibly different types (one dimension) is called a record. Unlike matrices, records are designed to live in collections...
 
 ### Extents
-An extent is a single collection of records. Extents have schemas that store the name, type and size of each field. When adding a record to an extent, the extent will, if needed, cast all type mis-matches to match the schema. Extents are designed to live in memory and have a finite record capacity. Extents can be saved to disk.
+An extent is a single collection of records. Extents have schemas that store the name, type and size of each field. When adding a record to an extent, the extent will, if needed, cast all type mis-matches to match the schema. Extents are designed to live in memory and have a finite record capacity.
 
 ### Tables
-A table is really just an extent whose records hold the disk location of each of it's member extents. Unlike extents, tables can hold nearly limitless records. Tables work by buffering each extent when needed.
+A table is collection of extents, where each extent is flushed to disk. Tables reside in a single binary file, with extent allocated to a specific region. The table meta data resides in the first 1024 bytes of the file, and contains meta data, the schema, information about how the table is sorted, and a page table that points to each page's location on the disk.
 
 ## Abstract Data Structures
 
