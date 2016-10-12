@@ -1,7 +1,7 @@
 # Rye Base Functions
 ***
 
-* YEAR
+* YEAR: given a year
 * MONTH
 * DAY
 * HOUR
